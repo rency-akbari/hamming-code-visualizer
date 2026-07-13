@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hamming Code Visualizer</title>
+        <link rel="stylesheet" href="style.css">
+        <!-- Add Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    </head>
+<body>
+    <div class="container">
+        <h1>Hamming Code Visualizer</h1>
+        <h3>Interactive Error Detection & Correction Demonstration</h3>
+        
+        <div class="input-section">
+            <div style="margin-bottom: 1.5rem;">
+                <label for="dataBits">Data to encode:</label>
+                <input type="text" id="dataBits" placeholder="Enter data bits (e.g., 1011)">
+                <button onclick="encodeData()">Encode</button>
+            </div>
+            <div>
+                <label for="errorPos">Error position:</label>
+                <input type="number" id="errorPos" min="1" value="1" style="width: 120px;">
+                <button onclick="introduceError()">Introduce Error</button>
+                <button onclick="correctError()" style="background: #28a745;">Detect & Correct</button>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #4a6fa5;"></div>
+                <span>Parity Bit</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f8f9fa; border: 1px solid #ddd;"></div>
+                <span>Data Bit</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #dc3545;"></div>
+                <span>Error Bit</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #28a745;"></div>
+                <span>Corrected Bit</span>
+            </div>
+        </div>
+
+        <div id="visualization" class="visualization-container"></div>
+        
+        <div class="steps-container">
+            <h3>Calculation Steps</h3>
+            <div id="steps" class="steps">
+                <div class="step">
+                    <p>Welcome to the Hamming Code Visualizer! Follow these steps:</p>
+                    <ol>
+                        <li>Enter your data bits (e.g., 1011) and click "Encode"</li>
+                        <li>Optionally introduce an error at a specific position</li>
+                        <li>Use "Detect & Correct" to find and fix the error</li>
+                    </ol>
+                    <p>Each step of the process will be documented in detail below.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3>About Hamming Code</h3>
+            <p>
+                Hamming codes are a family of linear error-correcting codes that can detect and correct single-bit errors. They work by adding parity bits at positions that are powers of 2 (positions 1, 2, 4, 8, etc.).
+                Each parity bit covers specific positions in the code, allowing errors to be located through syndrome calculation.
+            </p>
+        </div>
+
+        <div class="creator-info">
+            <p>Developed by: <span>Riya Dhabuwala (23BCE062)</span> & <span>Rency Akbari (23BCE014)</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
